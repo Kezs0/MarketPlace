@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/celeste_claro"
+    tools:context=".CuentaActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+        <!-- Botón de Retroceso (Flecha hacia atrás) -->
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar_cuenta"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/celeste_agua"
+            app:title=" Cuenta"
+            app:titleTextColor="@android:color/white" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="80dp">
+
+            <TextView
+                android:id="@+id/tv_titulo_perfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Perfil de usuario"
+                android:textColor="@android:color/black"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_perfil"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="45dp"
+                app:cardElevation="6dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_titulo_perfil">
+
+                <ImageView
+                    android:id="@+id/img_perfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Foto de perfil del usuario"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_launcher_foreground" />
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:id="@+id/tv_seccion_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="24dp"
+                android:text="Información"
+                android:textColor="@android:color/darker_gray"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_perfil" />
+
+            <GridLayout
+                android:id="@+id/grid_informacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@android:color/white"
+                android:columnCount="2"
+                android:padding="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_seccion_info">
+
+                <TextView
+                    style="@style/PerfilLabel"
+                    android:text="Nombres:" />
+
+                <TextView
+                    android:id="@+id/tv_valor_nombres"
+                    style="@style/PerfilValor"
+                    tools:text="Marco Antonio Barón Effio" />
+
+                <TextView
+                    style="@style/PerfilLabel"
+                    android:text="Email:" />
+
+                <TextView
+                    android:id="@+id/tv_valor_email"
+                    style="@style/PerfilValor"
+                    tools:text="marco@gmail.com" />
+
+                <TextView
+                    style="@style/PerfilLabel"
+                    android:text="Fecha de nac:" />
+
+                <TextView
+                    android:id="@+id/tv_valor_nacimiento"
+                    style="@style/PerfilValor"
+                    tools:text="01/01/1990" />
+
+                <TextView
+                    style="@style/PerfilLabel"
+                    android:text="Miembro desde:" />
+
+                <TextView
+                    android:id="@+id/tv_valor_miembro"
+                    style="@style/PerfilValor"
+                    tools:text="16/10/2023" />
+
+                <TextView
+                    style="@style/PerfilLabel"
+                    android:text="Teléfono:" />
+
+                <TextView
+                    android:id="@+id/tv_valor_telefono"
+                    style="@style/PerfilValor"
+                    tools:text="+56 9 1234 5678" />
+
+                <TextView
+                    style="@style/PerfilLabel"
+                    android:text="Estado de cuenta:" />
+
+                <TextView
+                    android:id="@+id/tv_valor_estado"
+                    style="@style/PerfilValor"
+                    tools:text="Verificado" />
+            </GridLayout>
+
+            <TextView
+                android:id="@+id/tv_seccion_opciones"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="24dp"
+                android:text="Opciones"
+                android:textColor="@android:color/darker_gray"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/grid_informacion" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@id/tv_seccion_opciones">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_editar_perfil"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="EDITAR PERFIL"
+                    android:textColorHighlight="#FFFFFF"
+                    android:textColorHint="#FFFFFF"
+                    android:textColorLink="@color/celeste_oscuro"
+                    app:icon="@drawable/ic_edit" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_cambiar_password"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="CAMBIAR PASSWORD"
+                    app:icon="@drawable/ic_lock" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_eliminar_anuncios"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="ELIMINAR MIS ANUNCIOS"
+                    app:icon="@drawable/ic_delete" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_cerrar_sesion"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="CERRAR SESIÓN"
+                    app:icon="@drawable/ic_logout" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Volver"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_anchor="@+id/appBarLayout"
+        app:layout_anchorGravity="start|center"
+        app:tint="@color/white" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

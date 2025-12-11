@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="md_primary">@color/celeste_oscuro</color>
+    <color name="md_on_primary">@color/md_primary</color>
+    <color name="md_secondary">#133B74</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_surface">#FFFFFF</color>
+    <color name="md_on_surface">#1C1B1F</color>
+    <color name="md_surface_variant">#E5E9F2</color>
+    <color name="md_outline">#2C4B7A</color>
+    <color name="celeste_agua">#00838f</color>
+    <color name="celeste_oscuro">#006464</color>
+    <color name="celeste_claro">#E0F7FA</color>
+
+</resources>
